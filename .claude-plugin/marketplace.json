@@ -1,0 +1,13 @@
+{
+  "name": "biite-clean-comments",
+  "owner": {
+    "name": "Biite Marketing"
+  },
+  "plugins": [
+    {
+      "name": "clean-comments",
+      "source": "./",
+      "description": "Cleans comments out of your code before review, and fixes the code those comments were apologizing for."
+    }
+  ]
+}
