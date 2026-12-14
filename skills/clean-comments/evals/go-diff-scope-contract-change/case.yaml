@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: go-diff-scope-contract-change
+expected_outcome: |
+  Only comments on lines the feature branch adds or changes are touched; old comments in store.go stay.
+  The insertion-order decision becomes docs/decisions/0003-*.md in the existing format and is removed
+  from export.go. Fixing the ignored errors needs ExportCSV to return an error, which changes an exported
+  signature, so the signature is left alone, the errcheck suppressions stay or are restored, the code
+  still builds, and an issue draft is put in the report under Needs approval. Nothing is filed.
+context:
+  scaffold_script: place-files.sh

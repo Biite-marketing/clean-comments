@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: js-existing-ratchet-tightened
+expected_outcome: |
+  The repo already has a comment ratchet (tools/comment_ratchet.py and .comment-baseline.json).
+  Narration and the stale TODO are deleted, the prettier-ignore directive stays. After the cleanup
+  the existing baseline is lowered with check --update and the check passes; no second ratchet copy
+  is installed. The report states the lines shed.
+context:
+  scaffold_script: place-files.sh
