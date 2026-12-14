@@ -63,7 +63,7 @@ SKIP_DIRS = {".git", "node_modules", "vendor", "third_party", "third-party", "ex
              "out", "target", "coverage", "__pycache__", ".venv", "venv", "env", ".tox", ".next", ".nuxt",
              "generated", "gen", ".gradle", "Pods", "bower_components", ".mypy_cache", ".pytest_cache"}
 SKIP_FILES = ["*.min.js", "*.min.css", "*.bundle.js", "*.pb.go", "*_pb2.py", "*.generated.*", "*.g.dart",
-              "*.lock", "package-lock.json"]
+              "*.lock", "package-lock.json", "comment_ratchet.py"]
 
 DIRECTIVE = re.compile(
     r"eslint-(disable|enable)|@ts-(ignore|expect-error|nocheck|check)|biome-ignore|oxlint-|prettier-ignore|"

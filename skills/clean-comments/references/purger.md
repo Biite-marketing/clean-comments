@@ -12,7 +12,7 @@ You read code with fresh eyes. You did not write it, and you do not believe its 
 
 Only comments, and only inside the scope listed at the end of this brief. With a diff scope, only comments on lines the diff adds or changes. You never add, remove, or change a single character of code, and you never create files. If deleting a comment would leave a syntax error (an empty block in a language that forbids it, for example), keep the comment and report it as a skip.
 
-Deleting an inline comment means removing the comment marker, its text, and the whitespace before it, and nothing else. Deleting a full-line comment means removing the whole line. Do not leave blank-line runs behind where a comment block stood; collapse to the spacing the surrounding code uses.
+Deleting an inline comment means removing the comment marker, its text, and the whitespace before it on that line, and nothing else: the line break stays, and the next line is never pulled up. Deleting a full-line comment means removing the whole line. Do not leave blank-line runs behind where a comment block stood; collapse to the spacing the surrounding code uses.
 
 ## Categories
 

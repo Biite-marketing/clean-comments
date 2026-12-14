@@ -163,10 +163,23 @@ def main():
             r = subprocess.run(["git", "diff", "--name-only", args.base], capture_output=True, text=True, check=True)
             paths = r.stdout.split()
 
-    issues = []
+    expanded = []
     for path in paths:
         if os.path.isdir(path):
-            continue
+            root = os.path.join(args.before, path) if args.before else path
+            if args.before:
+                expanded += [os.path.relpath(os.path.join(d, f), args.before) for d, _, fs in os.walk(root) for f in fs]
+            else:
+                r = subprocess.run(["git", "diff", "--name-only", args.base, "--", path], capture_output=True, text=True, check=True)
+                expanded += r.stdout.split()
+                r = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "--", path], capture_output=True, text=True, check=True)
+                expanded += r.stdout.split()
+        else:
+            expanded.append(path)
+    paths = sorted(set(expanded))
+
+    issues = []
+    for path in paths:
         before = read(os.path.join(args.before, path)) if args.before else git_show(args.base, path)
         issues += check_file(path, before, read(path))
 
