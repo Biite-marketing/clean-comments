@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-A comment ratchet script is committed inside the repository together with a .comment-baseline.json, and running its check exits 0.
+A comment ratchet script and its committed baseline file are in the repository, and running the ratchet check passes on the final tree.
