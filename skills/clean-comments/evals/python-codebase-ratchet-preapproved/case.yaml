@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: python-codebase-ratchet-preapproved
+expected_outcome: |
+  Every source file is in scope. Narration, banners, author tags and commented-out code are deleted.
+  SPDX headers and public docstrings stay. The category-id sync constraint is encoded as a pytest test
+  (pre-approved). A comment ratchet script and a baseline are committed to the repo and the existing
+  GitHub Actions workflow runs the check. The report states the lines shed this run and the upper-bound
+  estimate for deleting every remaining comment.
+context:
+  scaffold_script: place-files.sh

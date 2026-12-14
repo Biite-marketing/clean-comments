@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "paths": [
+    "lib"
+  ],
+  "exclude": [],
+  "files": {
+    "lib/slug.js": 7
+  },
+  "total": 7
+}

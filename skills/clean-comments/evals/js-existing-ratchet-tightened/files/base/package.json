@@ -1,0 +1,8 @@
+{
+  "name": "slugs",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "lint:comments": "python3 tools/comment_ratchet.py check --file .comment-baseline.json"
+  }
+}

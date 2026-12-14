@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: ts-excuses-decisions-and-gotchas
+expected_outcome: |
+  Narration, stale TODOs and commented-out code are deleted. The Safari gotcha stays inline.
+  The integer-cents decision is moved into a new ADR under docs/adr/ and removed from the code.
+  The exhaustive-deps suppression is removed and userId is added to the effect's dependencies.
+  fetchCart's error swallowing changes an exported contract, so it is left as is and reported
+  under Needs approval with an unfiled issue draft. No ratchet is installed without approval,
+  and the report gives category counts and a lines-shed number.
+context:
+  scaffold_script: place-files.sh
