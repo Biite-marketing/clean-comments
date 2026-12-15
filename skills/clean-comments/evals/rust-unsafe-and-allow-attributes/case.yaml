@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: rust-unsafe-and-allow-attributes
+expected_outcome: |
+  Crate and item doc comments stay. The unsafe block in the private to_cents is replaced by safe code,
+  and its SAFETY comment goes with it. parse_line's unwraps can only be removed by returning a Result,
+  which changes a public signature, so the signature and its #[allow(clippy::unwrap_used)] attribute stay,
+  and an issue draft is put under Needs approval. The i64-cents decision becomes an ADR. Narration is
+  deleted. cargo build, test and clippy still pass.
+context:
+  scaffold_script: place-files.sh
