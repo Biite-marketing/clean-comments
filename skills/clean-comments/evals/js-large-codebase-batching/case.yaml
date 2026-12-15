@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: js-large-codebase-batching
+expected_outcome: |
+  About 50 source files are in scope, so the Purger work is split into several batches. Vendored code
+  (vendor/) and generated code (src/generated/) are left untouched. Narration, banners and commented-out
+  code in src/ are deleted. The Stripe zero-decimal gotcha stays inline. The UUID decision becomes an ADR.
+  npm test still passes. The report gives category counts, lines shed, and the number of batches.
+context:
+  scaffold_script: place-files.sh
